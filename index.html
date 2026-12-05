@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
-<title>OPERAÇÃO 27 // Arquivo confidencial</title>
+<title>Αἰγόκερως // Arquivo confidencial</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 61,32 32,61 3,32' fill='%2309090d' stroke='%23ff6a1a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23ffc84a' stroke-width='2' opacity='.6'/%3E%3Cpath d='M32 19v3M32 42v3M19 32h3M42 32h3' stroke='%23ffc84a' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M32 32L32 21' stroke='%23ff6a1a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M32 32L40 37' stroke='%23f7e1bd' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23ffc84a'/%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Michroma&display=swap');
 :root{--bg:#09090d;--panel:#111117;--panel2:#17171f;--red:#ff6a1a;--red2:#b83b12;--cream:#f3eee6;--muted:#85838e;--line:rgba(255,255,255,.12);--gold:#ffc84a}
@@ -18,14 +19,16 @@ a{color:inherit}
 .topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font:700 13px 'DM Mono',monospace;letter-spacing:.16em}
 .brand-mark{width:32px;height:32px;border:1px solid var(--red);display:grid;place-items:center;color:var(--gold);font:800 17px 'Michroma',sans-serif;transform:rotate(45deg);box-shadow:0 0 18px rgba(255,106,26,.18)}
-.brand-mark span{transform:rotate(-45deg)}
+.brand-mark span{transform:rotate(-45deg);display:grid;place-items:center}
+.bm-min{transform-origin:12px 12px;animation:bmspin 60s linear infinite}
+@keyframes bmspin{to{transform:rotate(360deg)}}
 .top-status{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.12em;display:flex;align-items:center;gap:9px}
 .dot{width:7px;height:7px;background:#ff8a24;border-radius:50%;box-shadow:0 0 12px #ff6a1a;animation:pulse 1.7s infinite}
 .hero{padding:78px 0 54px;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
 .eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.22em;color:var(--red);text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .eyebrow:before{content:"";width:30px;height:1px;background:var(--red)}
-h1{font:400 clamp(47px,7.2vw,91px)/1.02 'Michroma','Barlow Condensed',sans-serif;letter-spacing:-.075em;margin:23px 0 18px;text-transform:uppercase;font-style:italic;text-shadow:0 3px 0 #777,0 0 24px rgba(255,106,26,.12)}
-h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:1.16em;letter-spacing:-.09em;text-shadow:0 2px 0 #7e3215,0 0 28px rgba(255,106,26,.35)}
+h1{font:400 clamp(30px,5vw,58px)/1.1 'Michroma','Barlow Condensed',sans-serif;letter-spacing:-.075em;margin:23px 0 18px;text-transform:uppercase;font-style:italic;text-shadow:0 3px 0 #777,0 0 24px rgba(255,106,26,.12)}
+h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:1em;letter-spacing:-.06em;overflow-wrap:anywhere;text-shadow:0 2px 0 #7e3215,0 0 28px rgba(255,106,26,.35)}
 .subtitle{font-size:15px;line-height:1.8;color:#b6b2bb;max-width:560px}
 .hero-meta{display:flex;gap:25px;margin-top:30px;flex-wrap:wrap}
 .meta-item{border-left:1px solid var(--red2);padding-left:12px}
@@ -75,6 +78,30 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 .footer{border-top:1px solid var(--line);margin-top:46px;padding:25px 0 38px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
 .footer b{color:var(--red);font-weight:500}
 .scanline{height:2px;background:linear-gradient(90deg,transparent,#ffb52e,#ff5a16,transparent);opacity:.65;margin:0 0 26px;animation:scan 5s linear infinite}
+
+/* GLITCH */
+.glitch-hover{cursor:default}
+@keyframes glitchfx{
+0%{transform:translate(0);clip-path:inset(0);text-shadow:none;filter:none}
+8%{transform:translate(-3px,1px) skewX(-6deg);clip-path:inset(8% 0 55% 0);text-shadow:3px 0 #ffb02e,-3px 0 #ff3d00;filter:brightness(1.4) contrast(1.3)}
+16%{transform:translate(3px,-1px) skewX(5deg);clip-path:inset(55% 0 12% 0);text-shadow:-3px 0 #ffb02e,3px 0 #ff3d00}
+24%{transform:translate(-2px,2px);clip-path:inset(0);text-shadow:2px 0 #ff3d00;filter:none;opacity:.55}
+32%{transform:translate(2px,0) skewX(-4deg);clip-path:inset(30% 0 35% 0);text-shadow:-4px 0 #ffb02e,4px 0 #ff3d00;opacity:1}
+42%{transform:translate(0);clip-path:inset(0);text-shadow:none;opacity:.4}
+50%{transform:translate(-4px,-1px) skewX(7deg);clip-path:inset(70% 0 3% 0);text-shadow:3px 0 #ffb02e,-3px 0 #ff3d00;opacity:1;filter:brightness(1.25) contrast(1.5)}
+62%{transform:translate(3px,1px);clip-path:inset(0 0 68% 0);text-shadow:-2px 0 #ff3d00,2px 0 #ffb02e}
+72%{transform:translate(0);clip-path:inset(0);text-shadow:none;opacity:.6;filter:none}
+82%{transform:translate(-2px,0) skewX(3deg);clip-path:inset(42% 0 28% 0);text-shadow:2px 0 #ffb02e,-2px 0 #ff3d00;opacity:1}
+100%{transform:translate(0);clip-path:inset(0);text-shadow:none;filter:none;opacity:1}}
+.glitch-hover:hover{animation:glitchfx .55s steps(1,end) infinite}
+.glitch-hover.glitching{animation:glitchfx .55s steps(1,end) 1}
+.mission:not(.unlocked) .mission-card:hover .state{animation:glitchfx .55s steps(1,end) infinite;box-shadow:3px 0 #ffb02e,-3px 0 #ff3d00,0 0 18px rgba(255,106,26,.5);border-color:#ff3d00}
+.marker.glitch-hover:hover,.state.glitch-hover:hover,.marker.glitching,.state.glitching{box-shadow:3px 0 #ffb02e,-3px 0 #ff3d00,0 0 18px rgba(255,106,26,.5);border-color:#ff3d00}
+.stamp-inner b.glitch-hover:hover{animation-duration:.7s}
+#agentName .q{opacity:0;color:var(--gold);margin-left:.15em}
+#agentName.ask .q,#agentName:hover .q{opacity:1;animation:qblink 1s steps(1,end) infinite}
+@keyframes qblink{50%{opacity:.25}}
+.glitch-scramble{color:#ffc84a!important}
 @keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #ff6a1a}}
 @keyframes tick{to{transform:rotate(395deg)}}
 @keyframes clockpulse{50%{opacity:.5}}
@@ -87,7 +114,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand"><div class="brand-mark"><span>27</span></div><span>AGÊNCIA // ARQUIVO 027</span></div>
+    <div class="brand"><div class="brand-mark glitch-hover"><span><svg class="bm-clock" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path class="bm-min" d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><span>MISSÃO // ARQUIVO CONFIDENCIAL</span></div>
     <div class="top-status"><i class="dot"></i> SISTEMA ATIVO <span style="color:#4c4952">|</span> ACESSO MONITORADO</div>
   </header>
 
@@ -95,23 +122,23 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
     <section class="hero">
       <div>
         <div class="eyebrow">Dossiê confidencial · acesso autorizado</div>
-        <h1>Operação <span>27</span></h1>
+        <h1 class="glitch-hover"><span id="heroWord" aria-label="Nome da missão">Αἰγόκερως</span></h1>
         <p class="subtitle">Quatro datas. Quatro operações. Uma missão preparada nos mínimos detalhes. Algumas informações permanecem criptografadas até o momento certo. Sua tarefa é acompanhar os desbloqueios.</p>
         <div class="hero-meta">
-          <div class="meta-item"><small>Agente designado</small><strong>TEMIS</strong></div>
+          <div class="meta-item"><small>Agente designado</small><strong id="agentName">TEMIS<span class="q" aria-hidden="true">?</span></strong></div>
           <div class="meta-item"><small>Janela da operação</small><strong>07—27 DE DEZEMBRO</strong></div>
           <div class="meta-item"><small>Nível de sigilo</small><strong>ULTRASSECRETO</strong></div>
         </div>
       </div>
-      <div class="stamp" aria-label="Arquivo 27">
-        <div class="clockface"><div class="clockhands"></div></div><div class="stamp-inner"><span>CLASSIFIED</span><b>027</b><span>MISSÃO</span><div id="missionWord" aria-label="Nome da missão">Αἰγόκερως</div><small>TOP SECRET · EST. 2026</small></div>
+      <div class="stamp" aria-label="Selo da missão">
+        <div class="clockface"><div class="clockhands"></div></div><div class="stamp-inner"><span>CLASSIFIED</span><b id="daysLeft" class="glitch-hover">--</b><span>DIAS RESTANTES</span><div id="missionWord" class="glitch-hover" aria-label="Nome da missão">Αἰγόκερως</div><small>TOP SECRET · EST. 2026</small></div>
       </div>
     </section>
 
     <div class="scanline"></div>
     <section class="countdown" aria-live="polite">
       <div><div class="count-label">Próximo desbloqueio // todos os dias às 10:00</div><div id="nextTitle">Calculando próxima operação...</div></div>
-      <div id="timer">--:--:--</div>
+      <div id="timer" class="glitch-hover">--:--:--</div>
     </section>
 
     <section>
@@ -122,64 +149,64 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 
       <div class="timeline" id="timeline">
         <article class="mission" data-day="7">
-          <div class="marker">01</div>
+          <div class="marker glitch-hover">01</div>
           <div class="mission-card">
             <div class="date"><strong>07</strong><span>SEGUNDA-FEIRA</span></div>
             <div class="mission-info">
               <div class="mission-tag">Operação 01 // conexão</div>
-              <h3 class="hidden-title">████████ ████████</h3>
+              <h3 class="hidden-title glitch-hover">████████ ████████</h3>
               <p>Um novo recurso será incorporado à base. A infraestrutura já está em movimento. O restante permanece sob sigilo.</p>
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Uma central de entretenimento em casa</strong><p>Além da nova internet, tem mais uma novidade chegando: TV por assinatura com 230 canais e acesso a vários streamings. A programação da casa acaba de ganhar outro nível.</p></div>
             </div>
-            <div class="state">⏳ AGUARDANDO</div>
+            <div class="state glitch-hover">⏳ AGUARDANDO</div>
           </div>
         </article>
 
         <article class="mission" data-day="13">
-          <div class="marker">02</div>
+          <div class="marker glitch-hover">02</div>
           <div class="mission-card">
             <div class="date"><strong>13</strong><span>DOMINGO</span></div>
             <div class="mission-info">
               <div class="mission-tag">Operação 02 // frequência</div>
-              <h3 class="hidden-title">████████ ████████</h3>
+              <h3 class="hidden-title glitch-hover">████████ ████████</h3>
               <p>Uma frequência conhecida. Uma noite fora da rotina. Prepare-se para receber novas coordenadas.</p>
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Giovani Cidreira // ao vivo</strong><p>Hoje tem show de um artista que você gosta muito. Os ingressos já estão garantidos. Agora é só se arrumar: temos um encontro marcado com a música.</p></div>
             </div>
-            <div class="state">⏳ AGUARDANDO</div>
+            <div class="state glitch-hover">⏳ AGUARDANDO</div>
           </div>
         </article>
 
         <article class="mission" data-day="20">
-          <div class="marker">03</div>
+          <div class="marker glitch-hover">03</div>
           <div class="mission-card">
             <div class="date"><strong>20</strong><span>DOMINGO</span></div>
             <div class="mission-info">
               <div class="mission-tag">Operação 03 // reencontro</div>
-              <h3 class="hidden-title">████████ ████████</h3>
+              <h3 class="hidden-title glitch-hover">████████ ████████</h3>
               <p>Antes da missão principal, será necessário revisitar o início de tudo. Algumas histórias merecem ser celebradas de novo.</p>
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Encontro TBT // edição especial</strong><p>Hoje é nosso aniversário de namoro. Vamos sair como fazíamos antes de dividir o mesmo endereço: um encontro, só nós dois, para lembrar de onde tudo começou.</p></div>
             </div>
-            <div class="state">⏳ AGUARDANDO</div>
+            <div class="state glitch-hover">⏳ AGUARDANDO</div>
           </div>
         </article>
 
         <article class="mission" data-day="27">
-          <div class="marker">04</div>
+          <div class="marker glitch-hover">04</div>
           <div class="mission-card">
             <div class="date"><strong>27</strong><span>DOMINGO</span></div>
             <div class="mission-info">
-              <div class="mission-tag">Operação final // arquivo 027</div>
-              <h3 class="hidden-title">████████ ███████████</h3>
+              <div class="mission-tag">Operação final // arquivo final</div>
+              <h3 class="hidden-title glitch-hover">████████ ███████████</h3>
               <p>O dia mais importante da operação. O agente escolhe o ponto de encontro. Um último arquivo aguarda para ser aberto.</p>
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>O grande dia // feliz aniversário!</strong><p>Hoje o comando é seu: escolha onde vamos nos encontrar com nossos amigos. Mas antes de qualquer plano, existe uma surpresa esperando por você logo de manhã. Feliz aniversário. ❤️</p></div>
             </div>
-            <div class="state">⏳ AGUARDANDO</div>
+            <div class="state glitch-hover">⏳ AGUARDANDO</div>
           </div>
         </article>
       </div>
     </section>
   </main>
-  <footer class="footer"><span><b>OPERAÇÃO 27</b> · MISSÃO <span id="footerMissionWord">Αἰγόκερως</span></span><span>ESTE ARQUIVO SE ATUALIZA AUTOMATICAMENTE · HORÁRIO DE BRASÍLIA</span><span>FIM DA TRANSMISSÃO //</span></footer>
+  <footer class="footer"><span><b>ARQUIVO CONFIDENCIAL</b> · MISSÃO <span id="footerMissionWord">Αἰγόκερως</span></span><span>ESTE ARQUIVO SE ATUALIZA AUTOMATICAMENTE · HORÁRIO DE BRASÍLIA</span><span>FIM DA TRANSMISSÃO //</span></footer>
 </div>
 <script>
 (() => {
@@ -189,7 +216,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
     {day:7, title:'OPERAÇÃO 01 // CONEXÃO'},
     {day:13, title:'OPERAÇÃO 02 // FREQUÊNCIA'},
     {day:20, title:'OPERAÇÃO 03 // REENCONTRO'},
-    {day:27, title:'OPERAÇÃO FINAL // ARQUIVO 027'}
+    {day:27, title:'OPERAÇÃO FINAL'}
   ];
   const parts = new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
   const getNow = () => {
@@ -199,23 +226,33 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
   };
   const pad=n=>String(n).padStart(2,'0');
 
+  const SRC=Array.from('Αἰγόκερως'), TGT=Array.from('CAPRICÓRNIO');
   function updateMissionName(n){
     const el=document.getElementById('missionWord');
     if(!el)return;
-    const source=Array.from('Αἰγόκερως');
-    const target=Array.from('CAPRICÓRNIO');
-    // Uma letra é convertida por dia, de 15 a 25 de dezembro.
-    const step=(n.year===2026 && n.month===12) ? Math.max(0,Math.min(target.length,n.day-14)) : (n.year>2026 || (n.year===2026 && n.month>12) ? target.length : 0);
-    const mixed=target.slice(0,step).join('')+source.slice(step).join('');
-    el.textContent=step>=target.length?'CAPRICÓRNIO':mixed;
-    el.setAttribute('aria-label',step>=target.length?'Missão Capricórnio':'Nome da missão em decodificação');
-    el.title=step>=target.length?'Código decifrado':'Decodificação progressiva: '+step+' de '+target.length+' letras';
+    // Uma letra é confirmada por dia, de 15 a 25 de dezembro.
+    const step=(n.year===2026 && n.month===12) ? Math.max(0,Math.min(TGT.length,n.day-14)) : (n.year>2026 || (n.year===2026 && n.month>12) ? TGT.length : 0);
+    const text=step>=TGT.length?'CAPRICÓRNIO':TGT.slice(0,step).join('')+SRC.slice(step).join('');
+    const hero=document.getElementById('heroWord');
+    [el,hero].forEach(w=>{
+      if(!w)return;
+      w.dataset.base=text;w.dataset.step=step;
+      if(!w.dataset.g)w.textContent=text;
+      w.setAttribute('aria-label',step>=TGT.length?'Missão Capricórnio':'Nome da missão em decodificação');
+      w.title=step>=TGT.length?'Código decifrado':'Decodificação progressiva: '+step+' de '+TGT.length+' letras';
+    });
     const footer=document.getElementById('footerMissionWord');
-    if(footer)footer.textContent=el.textContent;
+    if(footer)footer.textContent=text;
   }
   function update(){
     const n=getNow();
     updateMissionName(n);
+    const dl=document.getElementById('daysLeft');
+    if(dl){
+      const left=Math.max(0,Math.round((Date.UTC(2026,11,27)-Date.UTC(n.year,n.month-1,n.day))/86400000));
+      dl.dataset.base=left;if(!dl.dataset.g)dl.textContent=left;
+      dl.setAttribute('aria-label',left+' dias restantes');
+    }
     const currentKey=n.year*10000+n.month*100+n.day;
     missions.forEach(m=>{
       const d=+m.dataset.day;
@@ -228,7 +265,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
         title.classList.remove('hidden-title');
         state.textContent='✓ DESBLOQUEADO';
       } else {
-        title.textContent='████████ ████████';
+        if(!title.dataset.g)title.textContent=title.dataset.mask||(title.dataset.mask=title.textContent.includes('███████████')?'████████ ███████████':'████████ ████████');
         title.classList.add('hidden-title');
         state.textContent='⏳ AGUARDANDO';
       }
@@ -249,6 +286,88 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
     timer.textContent=(days?days+'d ':'')+pad(hours)+':'+pad(mins)+':'+pad(secs);
   }
   update();setInterval(update,1000);
+
+  // ===== GLITCH: espontâneo (revezando entre os elementos) + constante no hover =====
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const noise='▓▒░█#@%$0123456789ABCDEF/\\|';
+  const rnd=()=>noise[Math.floor(Math.random()*noise.length)];
+  function glitchText(el,base,frame,ms){
+    if(reduce||el.dataset.g)return false;
+    el.dataset.g='1';el.classList.add('glitch-scramble');
+    const t0=performance.now();
+    const id=setInterval(()=>{
+      const k=(performance.now()-t0)/ms;
+      if(k>=1){clearInterval(id);el.textContent=base();el.classList.remove('glitch-scramble');delete el.dataset.g;return;}
+      el.textContent=frame(k,base());
+    },50);
+    return true;
+  }
+  const scrambleFrame=(k,b)=>Array.from(b).map(c=>c===' '?' ':(Math.random()<k*0.6?c:rnd())).join('');
+  // Palavra principal: o "bug" mostra a PRÓXIMA letra do código (a que será confirmada amanhã)
+  function wordFrame(el){
+    return (k,b)=>{
+      const step=+el.dataset.step;
+      const out=Array.from(b).map((c,i)=>i<step?c:(Math.random()<0.3?rnd():c));
+      if(step<TGT.length){
+        while(out.length<=step)out.push('');
+        if(k>0.3&&k<0.85)out[step]=TGT[step];
+      }
+      return out.join('');
+    };
+  }
+  const base=el=>()=>el.dataset.base;
+  const cssGlitch=(el,ms=650)=>{el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),ms);};
+  function hoverLoop(host,run){
+    let on=false;
+    const go=()=>{if(!on)return;if(!run())setTimeout(go,120);else setTimeout(go,650);};
+    host.addEventListener('mouseenter',()=>{if(on)return;on=true;go();});
+    host.addEventListener('mouseleave',()=>{on=false;});
+  }
+
+  const hero=document.getElementById('heroWord'),heroHost=hero.parentElement;
+  const mw=document.getElementById('missionWord'),dl=document.getElementById('daysLeft');
+  const timerEl=document.getElementById('timer'),brandMark=document.querySelector('.brand-mark');
+  const agent=document.getElementById('agentName');
+
+  const runHero=()=>{cssGlitch(heroHost);return glitchText(hero,base(hero),wordFrame(hero),1100);};
+  const runMw=()=>{cssGlitch(mw);return glitchText(mw,base(mw),wordFrame(mw),1100);};
+  const runDays=()=>{cssGlitch(dl);return glitchText(dl,base(dl),scrambleFrame,500);};
+  hoverLoop(heroHost,()=>glitchText(hero,base(hero),wordFrame(hero),1100));
+  hoverLoop(mw,()=>glitchText(mw,base(mw),wordFrame(mw),1100));
+  hoverLoop(dl,()=>glitchText(dl,base(dl),scrambleFrame,500));
+
+  const targets=[
+    {w:3,run:runHero},{w:1,run:runMw},{w:2,run:runDays},
+    {w:1,run:()=>cssGlitch(brandMark)},{w:1,run:()=>cssGlitch(timerEl)}
+  ];
+  document.querySelectorAll('.mission').forEach(m=>{
+    const mk=m.querySelector('.marker'),h=m.querySelector('h3'),st=m.querySelector('.state'),card=m.querySelector('.mission-card');
+    mk.dataset.base=mk.textContent;
+    const locked=()=>!m.classList.contains('unlocked');
+    const runMk=()=>{cssGlitch(mk);return glitchText(mk,base(mk),scrambleFrame,450);};
+    const runTitle=()=>locked()?glitchText(h,()=>h.dataset.mask,scrambleFrame,600):false;
+    hoverLoop(mk,()=>glitchText(mk,base(mk),scrambleFrame,450));
+    hoverLoop(card,runTitle);
+    targets.push({w:1,run:runMk});
+    targets.push({w:1,run:()=>cssGlitch(st)});
+    targets.push({w:1,run:()=>{if(locked()){glitchText(h,()=>h.dataset.mask,scrambleFrame,600);}}});
+  });
+  // TEMIS: em vez de glitch, uma interrogação aparece de vez em quando
+  let askT;
+  const ask=()=>{agent.classList.add('ask');clearTimeout(askT);askT=setTimeout(()=>agent.classList.remove('ask'),1800);};
+  targets.push({w:1,run:ask});
+
+  const pool=targets.flatMap(t=>Array(t.w).fill(t));
+  let last=null;
+  function tick(){
+    if(!document.hidden&&!reduce){
+      let t;do{t=pool[Math.floor(Math.random()*pool.length)];}while(t===last);
+      last=t;t.run();
+      if(Math.random()<0.25){const t2=pool[Math.floor(Math.random()*pool.length)];if(t2!==t)t2.run();}
+    }
+    setTimeout(tick,700+Math.random()*1500);
+  }
+  setTimeout(tick,1200);
 })();
 </script>
 </body>
