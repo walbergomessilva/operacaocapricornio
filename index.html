@@ -227,17 +227,24 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
   const pad=n=>String(n).padStart(2,'0');
 
   const SRC=Array.from('Αἰγόκερως'), TGT=Array.from('CAPRICÓRNIO');
+  // Prévia: mostra a próxima letra já trocada (o que será confirmado nos próximos dias)
+  function previewOf(w){
+    const step=+w.dataset.step,out=Array.from(w.dataset.base);
+    if(step<TGT.length){while(out.length<=step)out.push('');out[step]=TGT[step];}
+    return out.join('');
+  }
   function updateMissionName(n){
     const el=document.getElementById('missionWord');
     if(!el)return;
-    // Uma letra é confirmada por dia, de 15 a 25 de dezembro.
-    const step=(n.year===2026 && n.month===12) ? Math.max(0,Math.min(TGT.length,n.day-14)) : (n.year>2026 || (n.year===2026 && n.month>12) ? TGT.length : 0);
+    // Transformação diária: começa no dia 7 e chega em CAPRICÓRNIO no dia 27 (11 letras em 20 dias).
+    const k=n.year*10000+n.month*100+n.day;
+    const step=k<=20261207?0:(k>=20261227?TGT.length:Math.min(TGT.length,Math.round((n.day-7)*TGT.length/20)));
     const text=step>=TGT.length?'CAPRICÓRNIO':TGT.slice(0,step).join('')+SRC.slice(step).join('');
     const hero=document.getElementById('heroWord');
     [el,hero].forEach(w=>{
       if(!w)return;
       w.dataset.base=text;w.dataset.step=step;
-      if(!w.dataset.g)w.textContent=text;
+      if(!w.dataset.g)w.textContent=w.dataset.h?previewOf(w):text;
       w.setAttribute('aria-label',step>=TGT.length?'Missão Capricórnio':'Nome da missão em decodificação');
       w.title=step>=TGT.length?'Código decifrado':'Decodificação progressiva: '+step+' de '+TGT.length+' letras';
     });
@@ -315,7 +322,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
       return out.join('');
     };
   }
-  const base=el=>()=>el.dataset.base;
+  const base=el=>()=>el.dataset.h?previewOf(el):el.dataset.base;
   const cssGlitch=(el,ms=650)=>{el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),ms);};
   function hoverLoop(host,run){
     let on=false;
@@ -332,8 +339,11 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
   const runHero=()=>{cssGlitch(heroHost);return glitchText(hero,base(hero),wordFrame(hero),1100);};
   const runMw=()=>{cssGlitch(mw);return glitchText(mw,base(mw),wordFrame(mw),1100);};
   const runDays=()=>{cssGlitch(dl);return glitchText(dl,base(dl),scrambleFrame,500);};
-  hoverLoop(heroHost,()=>glitchText(hero,base(hero),wordFrame(hero),1100));
-  hoverLoop(mw,()=>glitchText(mw,base(mw),wordFrame(mw),1100));
+  function hoverWord(host,w){
+    host.addEventListener('mouseenter',()=>{w.dataset.h='1';if(!w.dataset.g)w.textContent=previewOf(w);});
+    host.addEventListener('mouseleave',()=>{delete w.dataset.h;if(!w.dataset.g)w.textContent=w.dataset.base;});
+  }
+  hoverWord(heroHost,hero);hoverWord(mw,mw);
   hoverLoop(dl,()=>glitchText(dl,base(dl),scrambleFrame,500));
 
   const targets=[
