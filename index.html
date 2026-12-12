@@ -59,7 +59,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 .mission{position:relative;margin:0 0 16px 0;padding-left:72px}
 .marker{position:absolute;left:12px;top:23px;width:27px;height:27px;border:1px solid #51404a;background:var(--bg);display:grid;place-items:center;color:var(--red);font:12px 'DM Mono',monospace;z-index:1}
 .mission.unlocked .marker{background:var(--red);color:white;border-color:var(--red);box-shadow:0 0 22px rgba(255,106,26,.35)}
-.mission-card{background:linear-gradient(115deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:105px 1fr auto;gap:20px;align-items:center;transition:.25s}
+.mission-card{background:linear-gradient(115deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:105px 1fr auto 124px;gap:20px;align-items:center;transition:.25s}
 .mission.unlocked .mission-card{border-color:rgba(255,126,35,.45);background:linear-gradient(115deg,rgba(255,106,26,.10),rgba(255,255,255,.018))}
 .date{border-right:1px solid var(--line);padding-right:17px}
 .date strong{display:block;font:800 44px/.9 'Barlow Condensed',sans-serif}
@@ -105,9 +105,39 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 @keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #ff6a1a}}
 @keyframes tick{to{transform:rotate(395deg)}}
 @keyframes clockpulse{50%{opacity:.5}}
+
+/* CARTAS (baralho espião) */
+.pcard{width:124px;height:174px;perspective:900px;position:relative;justify-self:end}
+.pcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.mission.unlocked .pcard-inner{transform:rotateY(180deg)}
+.mission:not(.unlocked) .pcard:hover .pcard-inner{transform:rotateY(-9deg) scale(1.04)}
+.mission.unlocked .pcard:hover .pcard-inner{transform:rotateY(180deg) rotateX(4deg) scale(1.05)}
+.mission.unlocked .pcard{filter:drop-shadow(0 0 16px rgba(255,106,26,.38))}
+.pcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--red2);border-radius:9px;background:#0b0b10}
+.pcard-back{display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 50%,rgba(255,106,26,.22),transparent 58%),
+ repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,106,26,.14) 9px 10px),
+ repeating-linear-gradient(-45deg,transparent 0 9px,rgba(255,106,26,.14) 9px 10px),#0b0b10}
+.pcard-back:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,106,26,.6);border-radius:5px;pointer-events:none}
+.pcard-back:after{content:"";position:absolute;inset:12px;border:1px dashed rgba(255,200,74,.22);border-radius:3px;pointer-events:none}
+.pcard-emblem{width:44px;height:44px;border:1px solid var(--red);background:var(--bg);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 20px rgba(255,106,26,.4);position:relative;z-index:1}
+.pcard-emblem span{transform:rotate(-45deg);display:grid;place-items:center}
+.pcard-back small{position:absolute;bottom:17px;left:0;right:0;text-align:center;font:7px 'DM Mono',monospace;letter-spacing:.24em;color:var(--gold);z-index:1}
+.pcard-back small.top{bottom:auto;top:17px;color:var(--red)}
+.pcard-front{transform:rotateY(180deg);border-color:var(--red);display:flex;flex-direction:column;padding:6px;gap:6px;box-shadow:inset 0 0 0 1px rgba(255,106,26,.2)}
+.pcard-img{position:relative;flex:1;min-height:0;border:1px solid rgba(255,106,26,.55);border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#1a1a22,#0b0b10)}
+.pcard-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.pcard-ph{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,106,26,.08) 8px 9px)}
+.pcard-ph b{font:400 38px 'Barlow Condensed',sans-serif;color:rgba(255,106,26,.55);letter-spacing:.04em}
+.pc-idx{position:absolute;font:700 10px 'DM Mono',monospace;color:var(--gold);font-style:normal;line-height:1;text-align:center;background:rgba(9,9,13,.72);padding:3px 4px;border-radius:3px;text-shadow:0 0 6px rgba(255,106,26,.6);z-index:2}
+.pc-idx em{display:block;font-style:normal;color:var(--red);font-size:8px;margin-top:2px}
+.pc-idx.tl{top:4px;left:4px}.pc-idx.br{bottom:4px;right:4px;transform:rotate(180deg)}
+.pcard-cap{display:flex;flex-direction:column;gap:2px;padding:0 2px 1px}
+.pcard-cap b{font:500 8px 'DM Mono',monospace;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.pcard-cap span{font:700 11px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--cream)}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes scan{0%{transform:translateX(-40%);opacity:.2}50%{opacity:.8}100%{transform:translateX(40%);opacity:.2}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 42px;gap:35px}.stamp{justify-self:center;width:190px}.stamp-inner b{font-size:58px}.countdown{align-items:flex-start;flex-direction:column;margin-bottom:48px}.mission{padding-left:52px}.timeline:before{left:16px}.marker{left:3px}.mission-card{grid-template-columns:72px 1fr;gap:14px;padding:18px 15px}.date{padding-right:10px}.date strong{font-size:36px}.state{grid-column:2;justify-self:start}.section-head{align-items:start;gap:12px;flex-direction:column}.footer{flex-direction:column}.topbar{height:65px}.top-status{font-size:9px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 42px;gap:35px}.stamp{justify-self:center;width:190px}.stamp-inner b{font-size:58px}.countdown{align-items:flex-start;flex-direction:column;margin-bottom:48px}.mission{padding-left:52px}.timeline:before{left:16px}.marker{left:3px}.mission-card{grid-template-columns:72px 1fr;gap:14px;padding:18px 15px}.date{padding-right:10px}.date strong{font-size:36px}.state{grid-column:2;justify-self:start}.pcard{grid-column:1/-1;justify-self:center;width:150px;height:210px;margin-top:6px}.section-head{align-items:start;gap:12px;flex-direction:column}.footer{flex-direction:column}.topbar{height:65px}.top-status{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -159,6 +189,15 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Uma central de entretenimento em casa</strong><p>Além da nova internet, tem mais uma novidade chegando: TV por assinatura com 230 canais e acesso a vários streamings. A programação da casa acaba de ganhar outro nível.</p></div>
             </div>
             <div class="state glitch-hover">⏳ AGUARDANDO</div>
+            <div class="pcard" role="img" aria-label="Carta da Operação 01">
+              <div class="pcard-inner">
+                <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
+                <div class="pcard-face pcard-front">
+                  <div class="pcard-img"><div class="pcard-ph"><b>07</b></div><img src="7.jpg" alt="Assistindo TV a cabo" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">07<em>◆</em></i><i class="pc-idx br">07<em>◆</em></i></div>
+                  <div class="pcard-cap"><b>CONEXÃO</b><span>TV a cabo · streamings</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -173,6 +212,15 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Giovani Cidreira // ao vivo</strong><p>Hoje tem show de um artista que você gosta muito. Os ingressos já estão garantidos. Agora é só se arrumar: temos um encontro marcado com a música.</p></div>
             </div>
             <div class="state glitch-hover">⏳ AGUARDANDO</div>
+            <div class="pcard" role="img" aria-label="Carta da Operação 02">
+              <div class="pcard-inner">
+                <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
+                <div class="pcard-face pcard-front">
+                  <div class="pcard-img"><div class="pcard-ph"><b>13</b></div><img src="13.jpg" alt="Giovani Cidreira ao vivo" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">13<em>◆</em></i><i class="pc-idx br">13<em>◆</em></i></div>
+                  <div class="pcard-cap"><b>AO VIVO</b><span>Giovani Cidreira</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -187,6 +235,15 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Encontro TBT // edição especial</strong><p>Hoje é nosso aniversário de namoro. Vamos sair como fazíamos antes de dividir o mesmo endereço: um encontro, só nós dois, para lembrar de onde tudo começou.</p></div>
             </div>
             <div class="state glitch-hover">⏳ AGUARDANDO</div>
+            <div class="pcard" role="img" aria-label="Carta da Operação 03">
+              <div class="pcard-inner">
+                <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
+                <div class="pcard-face pcard-front">
+                  <div class="pcard-img"><div class="pcard-ph"><b>20</b></div><img src="20.jpg" alt="Convite para o café no Melissa Sales Atelier Botânico" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">20<em>◆</em></i><i class="pc-idx br">20<em>◆</em></i></div>
+                  <div class="pcard-cap"><b>CONVITE · CAFÉ</b><span>Melissa Sales Atelier Botânico</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -201,6 +258,15 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>O grande dia // feliz aniversário!</strong><p>Hoje o comando é seu: escolha onde vamos nos encontrar com nossos amigos. Mas antes de qualquer plano, existe uma surpresa esperando por você logo de manhã. Feliz aniversário. ❤️</p></div>
             </div>
             <div class="state glitch-hover">⏳ AGUARDANDO</div>
+            <div class="pcard" role="img" aria-label="Carta da Operação 04">
+              <div class="pcard-inner">
+                <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
+                <div class="pcard-face pcard-front">
+                  <div class="pcard-img"><div class="pcard-ph"><b>27</b></div><img src="27.jpg" alt="Foto-arte do grande dia" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">27<em>◆</em></i><i class="pc-idx br">27<em>◆</em></i></div>
+                  <div class="pcard-cap"><b>ARQUIVO FINAL</b><span>O grande dia</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -358,6 +424,8 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
     const runTitle=()=>locked()?glitchText(h,()=>h.dataset.mask,scrambleFrame,600):false;
     hoverLoop(mk,()=>glitchText(mk,base(mk),scrambleFrame,450));
     hoverLoop(card,runTitle);
+    const back=m.querySelector('.pcard-back');
+    targets.push({w:1,run:()=>{if(locked())cssGlitch(back);}});
     targets.push({w:1,run:runMk});
     targets.push({w:1,run:()=>cssGlitch(st)});
     targets.push({w:1,run:()=>{if(locked()){glitchText(h,()=>h.dataset.mask,scrambleFrame,600);}}});
