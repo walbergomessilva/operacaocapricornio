@@ -108,11 +108,13 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 
 /* CARTAS (baralho espião) */
 .pcard{width:124px;height:174px;perspective:900px;position:relative;justify-self:end}
-.pcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pcard-inner{-webkit-transform-style:preserve-3d;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .mission.unlocked .pcard-inner{transform:rotateY(180deg)}
 .mission:not(.unlocked) .pcard:hover .pcard-inner{transform:rotateY(-9deg) scale(1.04)}
 .mission.unlocked .pcard:hover .pcard-inner{transform:rotateY(180deg) rotateX(4deg) scale(1.05)}
-.mission.unlocked .pcard{filter:drop-shadow(0 0 16px rgba(255,106,26,.38))}
+.mission.unlocked .pcard-front{box-shadow:0 0 22px rgba(255,106,26,.4),inset 0 0 0 1px rgba(255,106,26,.2)}
+.mission:not(.unlocked) .pcard-front{visibility:hidden}
+.mission.unlocked .pcard-back{visibility:hidden;transition:visibility 0s .55s}
 .pcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--red2);border-radius:9px;background:#0b0b10}
 .pcard-back{display:grid;place-items:center;
  background:radial-gradient(circle at 50% 50%,rgba(255,106,26,.22),transparent 58%),
@@ -135,6 +137,32 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 .pcard-cap{display:flex;flex-direction:column;gap:2px;padding:0 2px 1px}
 .pcard-cap b{font:500 8px 'DM Mono',monospace;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
 .pcard-cap span{font:700 11px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--cream)}
+
+/* FINAL: sem glitch, tudo reluzente */
+body.final .glitch-hover:hover,body.final .glitch-hover.glitching{animation:none!important;clip-path:none!important;filter:none!important}
+body.final .marker{box-shadow:0 0 22px rgba(255,106,26,.5)!important;border-color:var(--red)!important;animation:markerglow 2.6s ease-in-out infinite}
+body.final .state{box-shadow:0 0 14px rgba(255,126,35,.28)!important;border-color:rgba(255,126,35,.5)!important}
+body.final .glitch-scramble{color:inherit!important}
+body.final #agentName .q{display:none}
+body.final h1 span{background:linear-gradient(100deg,#ff9a35 30%,#fff4cf 44%,#ffd36b 50%,#ff9a35 64%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;animation:shine 3.6s linear infinite}
+body.final .mission h3{background:linear-gradient(100deg,#f3eee6 30%,#ffe3a0 44%,#fff 50%,#f3eee6 64%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 4.2s linear infinite}
+body.final .stamp{animation:stampglow 3s ease-in-out infinite}
+body.final #timer{text-shadow:0 0 16px rgba(255,160,60,.6)}
+body.final .mission-card{position:relative;overflow:hidden}
+body.final .mission-card:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,220,150,.18),transparent);transform:skewX(-20deg);animation:sweep 5.5s ease-in-out infinite;pointer-events:none}
+body.final .mission:nth-child(2) .mission-card:after{animation-delay:1.2s}
+body.final .mission:nth-child(3) .mission-card:after{animation-delay:2.4s}
+body.final .mission:nth-child(4) .mission-card:after{animation-delay:3.6s}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes sweep{0%{left:-60%}55%,100%{left:130%}}
+@keyframes markerglow{50%{box-shadow:0 0 34px rgba(255,170,60,.85)!important}}
+@keyframes stampglow{0%,100%{box-shadow:0 0 22px rgba(255,150,40,.22),inset 0 0 24px rgba(255,150,40,.1)}50%{box-shadow:0 0 52px rgba(255,170,60,.5),inset 0 0 36px rgba(255,170,60,.2)}}
+.spk-wrap{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.spk{position:absolute;width:var(--s,10px);height:var(--s,10px);opacity:0;animation:twinkle var(--d,3s) ease-in-out infinite}
+.spk:before{content:"";position:absolute;inset:0;background:var(--c,#fff6dc);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+.spk:after{content:"";position:absolute;inset:-70%;background:radial-gradient(circle,rgba(255,176,60,.5),transparent 62%)}
+@keyframes twinkle{0%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}100%{opacity:0;transform:scale(.2) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.spk{opacity:.75!important}}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes scan{0%{transform:translateX(-40%);opacity:.2}50%{opacity:.8}100%{transform:translateX(40%);opacity:.2}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 42px;gap:35px}.stamp{justify-self:center;width:190px}.stamp-inner b{font-size:58px}.countdown{align-items:flex-start;flex-direction:column;margin-bottom:48px}.mission{padding-left:52px}.timeline:before{left:16px}.marker{left:3px}.mission-card{grid-template-columns:72px 1fr;gap:14px;padding:18px 15px}.date{padding-right:10px}.date strong{font-size:36px}.state{grid-column:2;justify-self:start}.pcard{grid-column:1/-1;justify-self:center;width:150px;height:210px;margin-top:6px}.section-head{align-items:start;gap:12px;flex-direction:column}.footer{flex-direction:column}.topbar{height:65px}.top-status{font-size:9px}}
@@ -167,7 +195,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
 
     <div class="scanline"></div>
     <section class="countdown" aria-live="polite">
-      <div><div class="count-label">Próximo desbloqueio // todos os dias às 10:00</div><div id="nextTitle">Calculando próxima operação...</div></div>
+      <div><div class="count-label">Próximo desbloqueio // 10:00 · final à meia-noite</div><div id="nextTitle">Calculando próxima operação...</div></div>
       <div id="timer" class="glitch-hover">--:--:--</div>
     </section>
 
@@ -193,7 +221,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="pcard-inner">
                 <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
                 <div class="pcard-face pcard-front">
-                  <div class="pcard-img"><div class="pcard-ph"><b>07</b></div><img src="7.jpg" alt="Assistindo TV a cabo" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">07<em>◆</em></i><i class="pc-idx br">07<em>◆</em></i></div>
+                  <div class="pcard-img"><div class="pcard-ph"></div><img src="7.jpg" alt="Assistindo TV a cabo" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">07<em>◆</em></i><i class="pc-idx br">07<em>◆</em></i></div>
                   <div class="pcard-cap"><b>CONEXÃO</b><span>TV a cabo · streamings</span></div>
                 </div>
               </div>
@@ -209,14 +237,14 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="mission-tag">Operação 02 // frequência</div>
               <h3 class="hidden-title glitch-hover">████████ ████████</h3>
               <p>Uma frequência conhecida. Uma noite fora da rotina. Prepare-se para receber novas coordenadas.</p>
-              <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Giovani Cidreira // ao vivo</strong><p>Hoje tem show de um artista que você gosta muito. Os ingressos já estão garantidos. Agora é só se arrumar: temos um encontro marcado com a música às 18h.</p></div>
+              <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>Giovani Cidreira // ao vivo</strong><p>Hoje tem show de um artista que você gosta muito. Os ingressos já estão garantidos. Agora é só se arrumar: temos um encontro marcado com a música.</p></div>
             </div>
             <div class="state glitch-hover">⏳ AGUARDANDO</div>
             <div class="pcard" role="img" aria-label="Carta da Operação 02">
               <div class="pcard-inner">
                 <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
                 <div class="pcard-face pcard-front">
-                  <div class="pcard-img"><div class="pcard-ph"><b>13</b></div><img src="13.jpg" alt="Giovani Cidreira ao vivo" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">13<em>◆</em></i><i class="pc-idx br">13<em>◆</em></i></div>
+                  <div class="pcard-img"><div class="pcard-ph"></div><img src="13.jpg" alt="Giovani Cidreira ao vivo" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">13<em>◆</em></i><i class="pc-idx br">13<em>◆</em></i></div>
                   <div class="pcard-cap"><b>AO VIVO</b><span>Giovani Cidreira</span></div>
                 </div>
               </div>
@@ -239,15 +267,15 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="pcard-inner">
                 <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
                 <div class="pcard-face pcard-front">
-                  <div class="pcard-img"><div class="pcard-ph"><b>20</b></div><img src="20.jpg" alt="Convite para o café no Melissa Sales Atelier Botânico" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">20<em>◆</em></i><i class="pc-idx br">20<em>◆</em></i></div>
-                  <div class="pcard-cap"><b>CONVITE · CAFÉ</b><span>Melissa Sales Atelier Botânico</span></div>
+                  <div class="pcard-img"><div class="pcard-ph"></div><img src="20.jpg" alt="Convite para o café na Sápida Cafeteria" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">20<em>◆</em></i><i class="pc-idx br">20<em>◆</em></i></div>
+                  <div class="pcard-cap"><b>CONVITE · CAFÉ</b><span>Sápida Cafeteria</span></div>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <article class="mission" data-day="27">
+        <article class="mission" data-day="27" data-hour="0">
           <div class="marker glitch-hover">04</div>
           <div class="mission-card">
             <div class="date"><strong>27</strong><span>DOMINGO</span></div>
@@ -255,14 +283,14 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
               <div class="mission-tag">Operação final // arquivo final</div>
               <h3 class="hidden-title glitch-hover">████████ ███████████</h3>
               <p>O dia mais importante da operação. O agente escolhe o ponto de encontro. Um último arquivo aguarda para ser aberto.</p>
-              <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 10:00</div><strong>O grande dia // feliz aniversário!</strong><p>Hoje o comando é seu: escolha onde vamos nos encontrar com nossos amigos. Mas antes de qualquer plano, existe uma surpresa esperando por você logo de manhã. Feliz aniversário. ❤️</p></div>
+              <div class="reveal"><div class="reveal-label">ARQUIVO DESCRIPTOGRAFADO · 00:00</div><strong>O grande dia // feliz aniversário!</strong><p>Todas as missões foram concluídas. Sua caixa de recompensa te espera. Feliz aniversário! ❤️</p></div>
             </div>
             <div class="state glitch-hover">⏳ AGUARDANDO</div>
             <div class="pcard" role="img" aria-label="Carta da Operação 04">
               <div class="pcard-inner">
                 <div class="pcard-face pcard-back glitch-hover"><small class="top">TOP SECRET</small><div class="pcard-emblem"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffc84a" stroke-width="1.2" opacity=".6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="#ffc84a" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12V6" stroke="#ff6a1a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 12l4 2.6" stroke="#f7e1bd" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#ffc84a"/></svg></span></div><small>CLASSIFIED</small></div>
                 <div class="pcard-face pcard-front">
-                  <div class="pcard-img"><div class="pcard-ph"><b>27</b></div><img src="27.jpg" alt="Foto-arte do grande dia" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">27<em>◆</em></i><i class="pc-idx br">27<em>◆</em></i></div>
+                  <div class="pcard-img"><div class="pcard-ph"></div><img src="27.jpg" alt="Foto-arte do grande dia" loading="lazy" onerror="this.style.display='none'"><i class="pc-idx tl">27<em>◆</em></i><i class="pc-idx br">27<em>◆</em></i></div>
                   <div class="pcard-cap"><b>ARQUIVO FINAL</b><span>O grande dia</span></div>
                 </div>
               </div>
@@ -279,10 +307,10 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
   const tz = 'America/Fortaleza';
   const missions = [...document.querySelectorAll('.mission')];
   const events = [
-    {day:7, title:'OPERAÇÃO 01 // CONEXÃO'},
-    {day:13, title:'OPERAÇÃO 02 // FREQUÊNCIA'},
-    {day:20, title:'OPERAÇÃO 03 // REENCONTRO'},
-    {day:27, title:'OPERAÇÃO FINAL'}
+    {day:7, hour:10, title:'OPERAÇÃO 01 // CONEXÃO'},
+    {day:13, hour:10, title:'OPERAÇÃO 02 // FREQUÊNCIA'},
+    {day:20, hour:10, title:'OPERAÇÃO 03 // REENCONTRO'},
+    {day:27, hour:0, title:'OPERAÇÃO FINAL'}
   ];
   const parts = new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
   const getNow = () => {
@@ -329,7 +357,8 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
     const currentKey=n.year*10000+n.month*100+n.day;
     missions.forEach(m=>{
       const d=+m.dataset.day;
-      const unlocked=currentKey>20261200+d || (n.year===2026 && n.month===12 && n.day===d && n.hour>=10);
+      const uh=m.dataset.hour!==undefined?+m.dataset.hour:10;
+      const unlocked=currentKey>20261200+d || (n.year===2026 && n.month===12 && n.day===d && n.hour>=uh);
       m.classList.toggle('unlocked',unlocked);
       const title=m.querySelector('h3');
       const state=m.querySelector('.state');
@@ -343,14 +372,18 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
         state.textContent='⏳ AGUARDANDO';
       }
     });
+    const allDone=missions.every(m=>m.classList.contains('unlocked'));
+    document.body.classList.toggle('final',allDone);
+    const cl=document.querySelector('.count-label');
+    if(cl){if(!cl.dataset.o)cl.dataset.o=cl.textContent;cl.textContent=allDone?'Status da missão':cl.dataset.o;}
     const next=events.find(e=>{
       const key=20261200+e.day;
-      return currentKey<key || (currentKey===key && n.hour<10);
+      return currentKey<key || (currentKey===key && n.hour<e.hour);
     });
     const title=document.getElementById('nextTitle'),timer=document.getElementById('timer');
     if(!next){title.textContent='TODAS AS OPERAÇÕES CONCLUÍDAS';timer.textContent='MISSÃO CUMPRIDA';return;}
     title.textContent=next.title;
-    const target=new Date(Date.UTC(2026,11,next.day,13,0,0)); // 10:00 em Natal (UTC-3)
+    const target=new Date(Date.UTC(2026,11,next.day,next.hour+3,0,0)); // horário local UTC-3
     const nowUtc=new Date();
     let diff=Math.max(0,target-nowUtc);
     const days=Math.floor(diff/86400000);diff%=86400000;
@@ -364,8 +397,9 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const noise='▓▒░█#@%$0123456789ABCDEF/\\|';
   const rnd=()=>noise[Math.floor(Math.random()*noise.length)];
+  const isFinal=()=>document.body.classList.contains('final');
   function glitchText(el,base,frame,ms){
-    if(reduce||el.dataset.g)return false;
+    if(reduce||isFinal()||el.dataset.g)return false;
     el.dataset.g='1';el.classList.add('glitch-scramble');
     const t0=performance.now();
     const id=setInterval(()=>{
@@ -438,7 +472,7 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
   const pool=targets.flatMap(t=>Array(t.w).fill(t));
   let last=null;
   function tick(){
-    if(!document.hidden&&!reduce){
+    if(!document.hidden&&!reduce&&!isFinal()){
       let t;do{t=pool[Math.floor(Math.random()*pool.length)];}while(t===last);
       last=t;t.run();
       if(Math.random()<0.25){const t2=pool[Math.floor(Math.random()*pool.length)];if(t2!==t)t2.run();}
@@ -446,6 +480,28 @@ h1 span{display:block;color:#ff9a35;font-family:'Michroma',sans-serif;font-size:
     setTimeout(tick,700+Math.random()*1500);
   }
   setTimeout(tick,1200);
+
+  // ===== FINAL: sem glitch, só brilhinhos por todo o site =====
+  let sparkWrap=null;
+  function ensureSparkles(){
+    const fin=isFinal();
+    if(fin&&!sparkWrap){
+      sparkWrap=document.createElement('div');sparkWrap.className='spk-wrap';sparkWrap.setAttribute('aria-hidden','true');
+      const n=window.innerWidth<760?30:64,cols=['#fff6dc','#ffd36b','#ffb02e','#ff9a35'];
+      for(let i=0;i<n;i++){
+        const e=document.createElement('i');e.className='spk';
+        const place=()=>{e.style.left=(Math.random()*98)+'vw';e.style.top=(Math.random()*98)+'vh';e.style.setProperty('--s',(6+Math.random()*15)+'px');};
+        place();
+        e.style.setProperty('--c',cols[Math.floor(Math.random()*cols.length)]);
+        e.style.setProperty('--d',(1.8+Math.random()*2.8)+'s');
+        e.style.animationDelay=(Math.random()*4)+'s';
+        e.addEventListener('animationiteration',place);
+        sparkWrap.appendChild(e);
+      }
+      document.body.appendChild(sparkWrap);
+    } else if(!fin&&sparkWrap){sparkWrap.remove();sparkWrap=null;}
+  }
+  ensureSparkles();setInterval(ensureSparkles,1000);
 })();
 </script>
 </body>
